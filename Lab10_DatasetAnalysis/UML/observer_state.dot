@@ -1,0 +1,20 @@
+digraph ObserverState {
+  rankdir=TB; graph [bgcolor="white", pad="0.25", nodesep="0.45", ranksep="0.65"];
+  node [shape=record, style="rounded,filled", fillcolor="#F5F7FB", color="#52627A", fontname="Arial", fontsize=11];
+  edge [fontname="Arial", fontsize=11, color="#52627A"];
+  Workflow [label="{AnalysisWorkflow|- _state\l- _observers\l- Dataset\l- LastReport\l|+ Run()\l+ Subscribe()\l+ Unsubscribe()\l}", fillcolor="#FFF2D9"];
+  State [label="{interface IAnalysisState|+ Name\l+ Start(workflow)}", fillcolor="#E7F5EF"];
+  Ready [label="{ReadyState|+ Start()}"];
+  Processing [label="{ProcessingState|+ Start()}"];
+  Completed [label="{CompletedState|+ Start()}"];
+  Failed [label="{FailedState|+ Start()}"];
+  Observer [label="{interface IAnalysisObserver|+ Update(event)}", fillcolor="#E8F1FF"];
+  Console [label="{ConsoleAnalysisObserver|+ Update(event)}"];
+  Stats [label="{AnalysisStatisticsObserver|- TransitionCount\l- CompletedCount\l|+ Update(event)}"];
+  Event [label="{AnalysisEvent|PreviousState\lCurrentState\lMessage\lOccurredAt}", fillcolor="#FCE8E8"];
+  Workflow -> State [label="current state"];
+  Ready -> State [arrowhead=empty]; Processing -> State [arrowhead=empty]; Completed -> State [arrowhead=empty]; Failed -> State [arrowhead=empty];
+  Workflow -> Observer [label="notifies subscribers"];
+  Console -> Observer [arrowhead=empty]; Stats -> Observer [arrowhead=empty];
+  Workflow -> Event [style=dashed, label="creates transition event"];
+}

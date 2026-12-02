@@ -1,0 +1,13 @@
+digraph ProxyPattern {
+  rankdir=TB; graph [bgcolor="white", pad="0.25", nodesep="0.45", ranksep="0.65"];
+  node [shape=record, style="rounded,filled", fillcolor="#F5F7FB", color="#52627A", fontname="Arial", fontsize=10];
+  edge [fontname="Arial", fontsize=11, color="#52627A"];
+  Client [label="{Client|Program.cs}", fillcolor="#E8F1FF"];
+  Subject [label="{interface IDatasetService|+ Load(path): TabularDataset}", fillcolor="#E7F5EF"];
+  Proxy [label="{DatasetServiceProxy|- _allowedRoot\l- _cache\l- _realSubject\l|+ Load(path)\l+ Invalidate(path)}", fillcolor="#FFF2D9"];
+  Real [label="{CsvDatasetService|- CsvDatasetReader\l|+ Load(path)}", fillcolor="#FCE8E8"];
+  Client -> Subject [label="uses"];
+  Proxy -> Subject [arrowhead="empty", label="implements"];
+  Real -> Subject [arrowhead="empty", label="implements"];
+  Proxy -> Real [style=dashed, arrowhead=vee, label="lazy delegation"];
+}

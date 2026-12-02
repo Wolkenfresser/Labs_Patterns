@@ -1,0 +1,1 @@
+Диаграмма показывает оба требуемых паттерна. `CommandInvoker` хранит объекты `ICommand` и вызывает `Execute/Undo`, а команды-фильтр и сортировки меняют `DatasetWorkspace`. `DatasetRowCollection` создаёт `DatasetRowIterator`, который предоставляет строки по одной.

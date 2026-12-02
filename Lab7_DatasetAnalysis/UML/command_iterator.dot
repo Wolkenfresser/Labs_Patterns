@@ -1,0 +1,18 @@
+digraph CommandIterator {
+  rankdir=LR; graph [bgcolor="white", pad="0.25", nodesep="0.4", ranksep="0.6"];
+  node [shape=record, style="rounded,filled", fillcolor="#F5F7FB", color="#52627A", fontname="Arial", fontsize=11];
+  edge [fontname="Arial", fontsize=11, color="#52627A"];
+  Invoker [label="{CommandInvoker|- _history: Stack of ICommand\l|+ Execute()\l+ Undo()}", fillcolor="#FFF2D9"];
+  ICommand [label="{interface ICommand|+ Execute()\l+ Undo()}", fillcolor="#E7F5EF"];
+  Filter [label="{FilterDatasetCommand|- workspace\l- filter\l- before\l|+ Execute()\l+ Undo()}"];
+  Sort [label="{SortDatasetCommand|- workspace\l- column\l- before\l|+ Execute()\l+ Undo()}"];
+  Workspace [label="{DatasetWorkspace|- Current: TabularDataset\l|+ Replace()}", fillcolor="#E8F1FF"];
+  Collection [label="{DatasetRowCollection|- rows\l|+ GetEnumerator()}", fillcolor="#E8F1FF"];
+  Iterator [label="{DatasetRowIterator|- position\l- rows\l|+ MoveNext()\l+ Current\l+ Reset()}", fillcolor="#FCE8E8"];
+  Invoker -> ICommand [label="stores / invokes"];
+  Filter -> ICommand [arrowhead=empty]; Sort -> ICommand [arrowhead=empty];
+  Filter -> Workspace [label="updates"];
+  Sort -> Workspace [label="updates"];
+  Collection -> Iterator [label="creates"];
+  Iterator -> Collection [style=dashed, arrowhead=vee, label="traverses rows"];
+}

@@ -1,0 +1,17 @@
+digraph MediatorMemento {
+  rankdir=TB; graph [bgcolor="white", pad="0.25", nodesep="0.4", ranksep="0.65"];
+  node [shape=record, style="rounded,filled", fillcolor="#F5F7FB", color="#52627A", fontname="Arial", fontsize=11];
+  edge [fontname="Arial", fontsize=11, color="#52627A"];
+  Filter [label="{FilterPanel|+ Submit(filter)}", fillcolor="#E8F1FF"];
+  Mediator [label="{AnalysisMediator|- session\l- _undo: Stack of Memento\l- summaryPanel\l- activityPanel\l|+ ApplyFilter()\l+ Undo()}", fillcolor="#FFF2D9"];
+  Summary [label="{SummaryPanel|+ Refresh(report)}"];
+  Activity [label="{ActivityPanel|+ Add(message)}"];
+  Session [label="{AnalysisSession|- Dataset\l- ownerId\l|+ CreateMemento()\l+ ApplyFilter()\l+ Restore()}", fillcolor="#E7F5EF"];
+  Memento [label="{DatasetMemento|- SavedDataset\l- OwnerId\l|+ Description\l+ CreatedAt}", fillcolor="#FCE8E8"];
+  Filter -> Mediator [label="notifies"];
+  Mediator -> Summary [label="updates"];
+  Mediator -> Activity [label="updates"];
+  Mediator -> Session [label="coordinates"];
+  Session -> Memento [label="creates"];
+  Mediator -> Memento [style=dashed, label="stores / restores"];
+}

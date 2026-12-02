@@ -1,0 +1,16 @@
+digraph ChainOfResponsibility {
+  rankdir=TB; graph [bgcolor="white", pad="0.25", nodesep="0.45", ranksep="0.6"];
+  node [shape=record, style="rounded,filled", fillcolor="#F5F7FB", color="#52627A", fontname="Arial", fontsize=11];
+  edge [fontname="Arial", fontsize=11, color="#52627A"];
+  Context [label="{DataQualityContext|+ Dataset\l+ Diagnostics\l+ IsRejected\l}", fillcolor="#E8F1FF"];
+  Base [label="{abstract DataQualityHandler|- _next\l|+ SetNext()\l+ Handle()\l# Check()}", fillcolor="#E7F5EF"];
+  H1 [label="{RequiredColumnsHandler|# Check()}"];
+  H2 [label="{RevenueValuesHandler|# Check()}"];
+  H3 [label="{CompletenessHandler|- threshold\l|# Check()}"];
+  Pipeline [label="{DatasetQualityPipeline|- _first\l|+ Validate(dataset)}", fillcolor="#FFF2D9"];
+  Pipeline -> H1 [label="starts with"];
+  H1 -> Base [arrowhead=empty]; H2 -> Base [arrowhead=empty]; H3 -> Base [arrowhead=empty];
+  H1 -> H2 [label="next"];
+  H2 -> H3 [label="next"];
+  Base -> Context [style=dashed, arrowhead=vee, label="reads / appends diagnostics"];
+}
