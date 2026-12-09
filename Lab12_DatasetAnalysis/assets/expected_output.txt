@@ -1,0 +1,7 @@
+ОЖИДАЕМЫЕ КОНТРОЛЬНЫЕ ЗНАЧЕНИЯ (не снимок фактического запуска)
+Источник: datasets/sample_sales.csv.
+Набор: sample_sales.
+Размер: 10 x 6.
+Пропущенных ячеек: 2.
+Заполненность: 96.67%.
+Composition Root создаёт CsvDatasetReaderAdapter и DatasetAnalyzerAdapter и передаёт их сценарию AnalyzeDatasetUseCase.

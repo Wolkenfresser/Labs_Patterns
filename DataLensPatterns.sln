@@ -24,6 +24,16 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lab9_DatasetAnalysis", "Lab
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lab10_DatasetAnalysis", "Lab10_DatasetAnalysis\Lab10_DatasetAnalysis.csproj", "{C3000000-0000-4000-8000-000000000010}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lab11_DatasetAnalysis", "Lab11_DatasetAnalysis\Lab11_DatasetAnalysis.csproj", "{C3000000-0000-4000-8000-000000000011}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lab12_DatasetAnalysis", "Lab12_DatasetAnalysis\Lab12_DatasetAnalysis.csproj", "{C3000000-0000-4000-8000-000000000012}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lab13_DatasetAnalysis", "Lab13_DatasetAnalysis\Lab13_DatasetAnalysis.csproj", "{C3000000-0000-4000-8000-000000000013}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lab14_DatasetAnalysis", "Lab14_DatasetAnalysis\Lab14_DatasetAnalysis.csproj", "{C3000000-0000-4000-8000-000000000014}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lab15_DatasetAnalysis", "Lab15_DatasetAnalysis\Lab15_DatasetAnalysis.csproj", "{C3000000-0000-4000-8000-000000000015}"
+EndProject
 Global
  GlobalSection(SolutionConfigurationPlatforms) = preSolution
   Debug|Any CPU = Debug|Any CPU
@@ -74,5 +84,25 @@ Global
   {C3000000-0000-4000-8000-000000000010}.Debug|Any CPU.Build.0 = Debug|Any CPU
   {C3000000-0000-4000-8000-000000000010}.Release|Any CPU.ActiveCfg = Release|Any CPU
   {C3000000-0000-4000-8000-000000000010}.Release|Any CPU.Build.0 = Release|Any CPU
+  {C3000000-0000-4000-8000-000000000011}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+  {C3000000-0000-4000-8000-000000000011}.Debug|Any CPU.Build.0 = Debug|Any CPU
+  {C3000000-0000-4000-8000-000000000011}.Release|Any CPU.ActiveCfg = Release|Any CPU
+  {C3000000-0000-4000-8000-000000000011}.Release|Any CPU.Build.0 = Release|Any CPU
+  {C3000000-0000-4000-8000-000000000012}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+  {C3000000-0000-4000-8000-000000000012}.Debug|Any CPU.Build.0 = Debug|Any CPU
+  {C3000000-0000-4000-8000-000000000012}.Release|Any CPU.ActiveCfg = Release|Any CPU
+  {C3000000-0000-4000-8000-000000000012}.Release|Any CPU.Build.0 = Release|Any CPU
+  {C3000000-0000-4000-8000-000000000013}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+  {C3000000-0000-4000-8000-000000000013}.Debug|Any CPU.Build.0 = Debug|Any CPU
+  {C3000000-0000-4000-8000-000000000013}.Release|Any CPU.ActiveCfg = Release|Any CPU
+  {C3000000-0000-4000-8000-000000000013}.Release|Any CPU.Build.0 = Release|Any CPU
+  {C3000000-0000-4000-8000-000000000014}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+  {C3000000-0000-4000-8000-000000000014}.Debug|Any CPU.Build.0 = Debug|Any CPU
+  {C3000000-0000-4000-8000-000000000014}.Release|Any CPU.ActiveCfg = Release|Any CPU
+  {C3000000-0000-4000-8000-000000000014}.Release|Any CPU.Build.0 = Release|Any CPU
+  {C3000000-0000-4000-8000-000000000015}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+  {C3000000-0000-4000-8000-000000000015}.Debug|Any CPU.Build.0 = Debug|Any CPU
+  {C3000000-0000-4000-8000-000000000015}.Release|Any CPU.ActiveCfg = Release|Any CPU
+  {C3000000-0000-4000-8000-000000000015}.Release|Any CPU.Build.0 = Release|Any CPU
  EndGlobalSection
 EndGlobal

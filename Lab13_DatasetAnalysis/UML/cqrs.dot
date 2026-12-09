@@ -1,0 +1,19 @@
+digraph CQRS {
+  rankdir=TB; graph [bgcolor="white", pad="0.25", nodesep="0.45", ranksep="0.7"];
+  node [shape=record, style="rounded,filled", fillcolor="#F5F7FB", color="#52627A", fontname="Arial", fontsize=10];
+  edge [fontname="Arial", fontsize=9, color="#52627A"];
+  Client [label="{Program / Client|команды и запросы}", fillcolor="#FFF2D9"];
+  Command [label="{DatasetCommandService|Handle(command)\lReplaceDataset\lFilterNumeric\l}", fillcolor="#E7F5EF"];
+  Write [label="{DatasetWriteStore|TabularDataset\lVersion\l}", fillcolor="#E8F1FF"];
+  Projection [label="{DatasetProjection|Refresh(writeModel)\lDatasetAnalyzer\l}", fillcolor="#FFF2D9"];
+  Read [label="{DatasetReadStore|AnalysisReport\lVersion\l}", fillcolor="#E8F1FF"];
+  Query [label="{DatasetQueryService|GetOverview\lGetColumnProfile\l}", fillcolor="#E7F5EF"];
+  { rank=same; Command; Query; }
+  { rank=same; Write; Read; }
+  Client -> Command [label="Command"];
+  Command -> Write [label="write"];
+  Write -> Projection [label="changed state"];
+  Projection -> Read [label="build read projection"];
+  Client -> Query [label="Query"];
+  Query -> Read [label="read only"];
+}

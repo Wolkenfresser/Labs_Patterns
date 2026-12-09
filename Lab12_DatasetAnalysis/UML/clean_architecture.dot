@@ -1,0 +1,21 @@
+digraph CleanArchitecture {
+  rankdir=TB; graph [bgcolor="white", pad="0.25", nodesep="0.5", ranksep="0.75"];
+  node [shape=record, style="rounded,filled", fillcolor="#F5F7FB", color="#52627A", fontname="Arial", fontsize=10];
+  edge [fontname="Arial", fontsize=9, color="#52627A"];
+  Presentation [label="{Presentation / Program.cs|Composition Root\lСоздаёт конкретные адаптеры\l}", fillcolor="#FFF2D9"];
+  UseCase [label="{Application / AnalyzeDatasetUseCase|+ Execute(source)\lЗадаёт прикладной сценарий\l}", fillcolor="#E7F5EF"];
+  ReaderPort [label="{IDatasetReader|+ Load(source)\l}", fillcolor="#E8F1FF"];
+  AnalysisPort [label="{IAnalysisService|+ Analyze(dataset)\l}", fillcolor="#E8F1FF"];
+  CsvAdapter [label="{Infrastructure / CsvDatasetReaderAdapter|Реализует IDatasetReader\l}"];
+  AnalyzerAdapter [label="{Infrastructure / DatasetAnalyzerAdapter|Реализует IAnalysisService\l}"];
+  Core [label="{Shared / DataLensPatterns.Core|TabularDataset\lCsvDatasetReader\lDatasetAnalyzer\lAnalysisReport\l}", fillcolor="#FCE8E8"];
+  Presentation -> UseCase [label="вызывает"];
+  Presentation -> CsvAdapter [label="связывает зависимости"];
+  Presentation -> AnalyzerAdapter [label="связывает зависимости"];
+  UseCase -> ReaderPort [label="зависит от абстракции"];
+  UseCase -> AnalysisPort [label="зависит от абстракции"];
+  CsvAdapter -> ReaderPort [arrowhead=empty];
+  AnalyzerAdapter -> AnalysisPort [arrowhead=empty];
+  CsvAdapter -> Core [label="использует"];
+  AnalyzerAdapter -> Core [label="использует"];
+}

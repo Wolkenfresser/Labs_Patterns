@@ -1,0 +1,16 @@
+digraph ProducerConsumer {
+  rankdir=LR; graph [bgcolor="white", pad="0.18", nodesep="0.28", ranksep="0.35"];
+  node [shape=record, style="rounded,filled", fillcolor="#F5F7FB", color="#52627A", fontname="Arial", fontsize=10, margin="0.10,0.06"];
+  edge [fontname="Arial", fontsize=9, color="#52627A", arrowsize=0.75];
+  Dataset [label="{Dataset|10 строк}", fillcolor="#FFF2D9"];
+  Producer [label="{Producer Task|делит на блоки}", fillcolor="#E7F5EF"];
+  Queue [label="{Bounded Channel|ограниченная очередь\lbackpressure\l}", fillcolor="#E8F1FF"];
+  Consumers [label="{Consumers|3 задачи Thread Pool\lобработка блоков\l}", fillcolor="#E7F5EF"];
+  Aggregate [label="{Aggregator|sum / min / max}", fillcolor="#FFF2D9"];
+  Promise [label="{Promise / Future|TaskCompletionSource\lTask result\l}", fillcolor="#FCE8E8"];
+  Dataset -> Producer;
+  Producer -> Queue [label="WriteAsync"];
+  Queue -> Consumers [label="ReadAllAsync"];
+  Consumers -> Aggregate [label="ChunkStatistics"];
+  Aggregate -> Promise [label="TrySetResult / await"];
+}

@@ -1,0 +1,15 @@
+digraph StrategyTemplateMethod {
+  rankdir=TB; graph [bgcolor="white", pad="0.25", nodesep="0.45", ranksep="0.65"];
+  node [shape=record, style="rounded,filled", fillcolor="#F5F7FB", color="#52627A", fontname="Arial", fontsize=10];
+  edge [fontname="Arial", fontsize=9, color="#52627A"];
+  Context [label="{AnalysisContext|- _strategy: IAnalysisStrategy|+ SetStrategy()\l+ Execute(dataset)\l}", fillcolor="#FFF2D9"];
+  Strategy [label="{interface IAnalysisStrategy|+ Name\l+ Analyze(dataset)\l}", fillcolor="#E8F1FF"];
+  Full [label="{FullStatisticsStrategy|+ Analyze(dataset)\l}"];
+  Revenue [label="{RevenueThresholdStrategy|- _minimumRevenue\l+ Analyze(dataset)\l}"];
+  Complete [label="{CompletenessStrategy|+ Analyze(dataset)\l}"];
+  Template [label="{abstract DatasetAnalysisTemplate|+ Run()\l# LoadDataset()\l# Validate()\l# Analyze()\l# PrintSummary()\l}", fillcolor="#FFF2D9"];
+  Csv [label="{CsvDatasetAnalysisTemplate|- _filePath\l# LoadDataset()\l}"];
+  Context -> Strategy [label="uses"];
+  Full -> Strategy [arrowhead=empty]; Revenue -> Strategy [arrowhead=empty]; Complete -> Strategy [arrowhead=empty];
+  Csv -> Template [arrowhead=empty, label="inherits"];
+}

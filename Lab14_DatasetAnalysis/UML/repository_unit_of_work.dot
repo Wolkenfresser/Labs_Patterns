@@ -1,0 +1,17 @@
+digraph RepositoryUnitOfWork {
+  rankdir=TB; graph [bgcolor="white", pad="0.25", nodesep="0.5", ranksep="0.65"];
+  node [shape=record, style="rounded,filled", fillcolor="#F5F7FB", color="#52627A", fontname="Arial", fontsize=10];
+  edge [fontname="Arial", fontsize=9, color="#52627A"];
+  Client [label="{Program|создаёт сводку и просит сохранить}", fillcolor="#FFF2D9"];
+  Uow [label="{JsonAnalysisUnitOfWork|- _filePath\l- RepositorySession\l+ Commit()\l+ Rollback()\l}", fillcolor="#E7F5EF"];
+  Repo [label="{IAnalysisRepository|+ GetAll()\l+ GetById()\l+ Add()\l+ Update()\l+ Remove()\l}", fillcolor="#E8F1FF"];
+  JsonRepo [label="{JsonAnalysisRepository|работает с общей сессией}"];
+  Session [label="{RepositorySession|Dictionary<Guid, AnalysisSnapshot>\lIsDirty\l}", fillcolor="#FFF2D9"];
+  File [label="{analysis-history.json|постоянное хранилище}", fillcolor="#FCE8E8"];
+  Client -> Uow [label="начинает Unit of Work"];
+  Uow -> Repo [label="предоставляет"];
+  JsonRepo -> Repo [arrowhead=empty];
+  Uow -> Session [label="владеет"];
+  JsonRepo -> Session [label="читает / меняет"];
+  Uow -> File [label="Commit / Rollback"];
+}
